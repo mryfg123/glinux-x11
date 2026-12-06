@@ -119,15 +119,14 @@ static jboolean start(JNIEnv *env, jobject self, jobjectArray args) {
 
 
     // adb sets TMPDIR to /data/local/tmp which is pretty useless.
-    if (!strcmp("/data/local/tmp", getenv("TMPDIR") ?: ""))
-        unsetenv("TMPDIR");
+  // adb sets TMPDIR to /data/local/tmp which is pretty useless.
+     if (!strcmp("/data/local/tmp", getenv("TMPDIR") ?: ""))
+    unsetenv("TMPDIR");
 
     if (!getenv("TMPDIR")) {
-        if (access("/tmp", F_OK) == 0)
-            setenv("TMPDIR", "/tmp", 1);
-        else if (access("/data/local/tmp/glinux/tmp", F_OK) == 0)
-            setenv("TMPDIR", "/data/local/tmp/glinux/tmp", 1);
-    }
+    if (access("/data/local/tests/linux/tmp", F_OK) == 0)
+        setenv("TMPDIR", "/data/local/tests/linux/tmp", 1);
+        }
 
     if (!getenv("TMPDIR")) {
         char* error = (char*) "$TMPDIR is not set. Normally it is pointing to /tmp of a container.";
@@ -183,14 +182,14 @@ static jboolean start(JNIEnv *env, jobject self, jobjectArray args) {
         else if (access("/usr/share/X11/xkb", F_OK) == 0)
             setenv("XKB_CONFIG_ROOT", "/usr/share/X11/xkb", 1);
         // Termux case
-        else if (access("/data/local/tmp/glinux/share/xkeyboard-config-2", F_OK) == 0)
-            setenv("XKB_CONFIG_ROOT", "/data/local/tmp/glinux/share/xkeyboard-config-2", 1);
-        else if (access("/data/local/tmp/glinux/share/X11/xkb", F_OK) == 0)
-            setenv("XKB_CONFIG_ROOT", "/data/local/tmp/glinux/share/X11/xkb", 1);
+        else if (access("/data/local/tests/linux/share/xkeyboard-config-2", F_OK) == 0)
+            setenv("XKB_CONFIG_ROOT", "/data/local/tests/linux/share/xkeyboard-config-2", 1);
+        else if (access("/data/local/tests/linux/share/X11/xkb", F_OK) == 0)
+            setenv("XKB_CONFIG_ROOT", "/data/local/tests/linux/share/X11/xkb", 1);
     }
 
     if (!getenv("XKB_CONFIG_ROOT")) {
-        char* error = (char*) "$XKB_CONFIG_ROOT is not set. Normally it is pointing to /usr/share/X11/xkb of a container.";
+        char* error = (char*) "$XKB_CONFIG_ROOT is not set. Normally it is pointing to /data/local/tests/linux/share/X11/xkb of a container.";
         log(ERROR, "%s", error);
         dprintf(2, "%s\n", error);
         return JNI_FALSE;
